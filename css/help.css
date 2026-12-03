@@ -1,0 +1,548 @@
+/* ==================== HELP PAGE ==================== */
+
+.help-page {
+    min-height: calc(100vh - 76px);
+    padding: 50px 7%;
+    color: #fff;
+    font-family: "Manrope", sans-serif;
+}
+
+.help-hero {
+    margin-bottom: 45px;
+}
+
+.help-hero-label {
+    color: #ED762B;
+    font-family: "Oswald", sans-serif;
+    letter-spacing: 3px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.help-hero h1 {
+    font-family: "Oswald", sans-serif;
+    font-size: clamp(40px, 6vw, 75px);
+    font-weight: 600;
+    margin: 0 0 15px;
+    letter-spacing: 2px;
+}
+
+.help-hero h1 span {
+    color: #ED762B;
+}
+
+.help-hero p {
+    color: #929292;
+    max-width: 600px;
+    line-height: 1.7;
+}
+
+
+/* INFO CARDS */
+
+.help-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.help-info-card {
+    background: #111;
+    border: 1px solid #222;
+    padding: 25px;
+    transition: 0.3s;
+}
+
+.help-info-card:hover {
+    border-color: #ED762B;
+    transform: translateY(-4px);
+}
+
+.help-info-number {
+    font-family: "Oswald", sans-serif;
+    color: #ED762B;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.help-info-card h3 {
+    font-family: "Oswald", sans-serif;
+    font-size: 20px;
+    margin: 0 0 12px;
+}
+
+.help-info-card p {
+    color: #888;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+
+/* WORKSPACE */
+
+.help-workspace {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    min-height: 600px;
+    background: #111;
+    border: 1px solid #242424;
+}
+
+
+/* SIDEBAR */
+
+.help-sidebar {
+    border-right: 1px solid #252525;
+    display: flex;
+    flex-direction: column;
+}
+
+.help-sidebar-header {
+    padding: 25px;
+    border-bottom: 1px solid #252525;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.help-sidebar-header h2 {
+    font-family: "Oswald", sans-serif;
+    font-size: 19px;
+    margin: 0;
+}
+
+.new-ticket-btn {
+    background: #ED762B;
+    color: #000;
+    border: none;
+    padding: 10px 13px;
+    font-family: "Oswald", sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.new-ticket-btn:hover {
+    background: #ff914c;
+}
+
+.tickets-list {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.ticket-item {
+    padding: 18px;
+    background: #181818;
+    border: 1px solid #292929;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.ticket-item:hover {
+    border-color: #ED762B;
+}
+
+.ticket-item.active {
+    border-color: #ED762B;
+    background: #211710;
+}
+
+.ticket-item h3 {
+    font-size: 15px;
+    margin: 0 0 10px;
+    font-weight: 600;
+    word-break: break-word;
+}
+
+.ticket-item-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    color: #777;
+    font-size: 12px;
+}
+
+.tickets-loading,
+.tickets-empty {
+    color: #777;
+    font-size: 14px;
+    text-align: center;
+    padding: 30px 15px;
+    line-height: 1.6;
+}
+
+
+/* CHAT */
+
+.help-chat {
+    position: relative;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-empty {
+    min-height: 600px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    text-align: center;
+}
+
+.chat-empty-icon {
+    width: 70px;
+    height: 70px;
+    border: 1px solid #ED762B;
+    color: #ED762B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: "Oswald", sans-serif;
+    font-size: 40px;
+    margin-bottom: 25px;
+}
+
+.chat-empty h2 {
+    font-family: "Oswald", sans-serif;
+    font-size: 27px;
+    margin: 0 0 15px;
+}
+
+.chat-empty p {
+    max-width: 400px;
+    color: #777;
+    line-height: 1.7;
+}
+
+.chat-content {
+    display: flex;
+    flex-direction: column;
+    min-height: 600px;
+    height: 100%;
+}
+
+.chat-header {
+    padding: 25px;
+    border-bottom: 1px solid #252525;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.chat-header-label {
+    font-size: 11px;
+    color: #ED762B;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+}
+
+.chat-header h2 {
+    font-family: "Oswald", sans-serif;
+    font-size: 23px;
+    margin: 0;
+    word-break: break-word;
+}
+
+.ticket-status {
+    padding: 8px 12px;
+    background: #18251b;
+    color: #7dc58a;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.ticket-status.closed {
+    background: #252525;
+    color: #888;
+}
+
+.messages-container {
+    flex: 1;
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    overflow-y: auto;
+    max-height: 500px;
+    min-height: 300px;
+}
+
+.message {
+    max-width: 75%;
+    padding: 18px;
+    background: #1b1b1b;
+    border: 1px solid #292929;
+    align-self: flex-start;
+}
+
+.message.own {
+    align-self: flex-end;
+    background: #25180f;
+    border-color: #53351e;
+}
+
+.message-author {
+    font-size: 12px;
+    color: #ED762B;
+    margin-bottom: 10px;
+    font-weight: 700;
+}
+
+.message-text {
+    color: #ddd;
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.message-date {
+    color: #666;
+    font-size: 11px;
+    margin-top: 12px;
+}
+
+.messages-empty {
+    color: #777;
+    text-align: center;
+    margin: auto;
+}
+
+
+/* FORM */
+
+.message-form {
+    padding: 20px;
+    border-top: 1px solid #252525;
+    display: flex;
+    gap: 15px;
+}
+
+.message-form textarea {
+    flex: 1;
+    min-height: 60px;
+    max-height: 150px;
+    resize: vertical;
+    background: #181818;
+    border: 1px solid #333;
+    color: #fff;
+    padding: 15px;
+    font-family: "Manrope", sans-serif;
+    outline: none;
+}
+
+.message-form textarea:focus {
+    border-color: #ED762B;
+}
+
+.message-form button {
+    background: #ED762B;
+    color: #000;
+    border: none;
+    padding: 15px 25px;
+    font-family: "Oswald", sans-serif;
+    cursor: pointer;
+    align-self: flex-end;
+    transition: 0.3s;
+}
+
+.message-form button:hover {
+    background: #ff914c;
+}
+
+
+/* MODAL */
+
+.help-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.help-modal-content {
+    position: relative;
+    background: #111;
+    border: 1px solid #333;
+    width: 100%;
+    max-width: 550px;
+    padding: 40px;
+}
+
+.help-modal-content h2 {
+    font-family: "Oswald", sans-serif;
+    font-size: 30px;
+    margin: 0 0 30px;
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.modal-close:hover {
+    color: #ED762B;
+}
+
+.help-modal-content form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.help-modal-content label {
+    font-size: 13px;
+    color: #aaa;
+}
+
+.help-modal-content input,
+.help-modal-content textarea {
+    background: #181818;
+    border: 1px solid #333;
+    padding: 15px;
+    color: #fff;
+    font-family: "Manrope", sans-serif;
+    outline: none;
+}
+
+.help-modal-content input:focus,
+.help-modal-content textarea:focus {
+    border-color: #ED762B;
+}
+
+.help-modal-content textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+.help-modal-content form button {
+    background: #ED762B;
+    color: #000;
+    border: none;
+    padding: 17px;
+    font-family: "Oswald", sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.help-modal-content form button:hover {
+    background: #ff914c;
+}
+
+
+/* UTILITIES */
+
+.hidden {
+    display: none !important;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .help-workspace {
+        grid-template-columns: 280px 1fr;
+    }
+
+    .help-info {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .help-page {
+        padding: 35px 5%;
+    }
+
+    .help-workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .help-sidebar {
+        border-right: none;
+        border-bottom: 1px solid #252525;
+    }
+
+    .chat-header {
+        flex-wrap: wrap;
+    }
+
+    .message {
+        max-width: 90%;
+    }
+
+    .message-form {
+        flex-direction: column;
+    }
+
+    .message-form button {
+        width: 100%;
+    }
+
+    .help-modal-content {
+        padding: 25px;
+    }
+}
+.main-header {
+    height: 86px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #0b0b0b;
+    border-bottom: 1px solid #242424;
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    color: #fff;
+font-family: 'Oswald', sans-serif;
+    font-size: 23px;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: -1px;
+}
+
+.logo span {
+    color: #ED762B;
+}
+
+.main-header nav {
+    display: flex;
+    gap: 35px;
+}
+
+.main-header nav a,
+.header-login {
+    color: #aaa;
+    font-size: 13px;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.main-header nav a:hover,
+.main-header nav a.active,
+.header-login:hover {
+    color: #ED762B;
+}

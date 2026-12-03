@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Помощь — LOST PLACES</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/help.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="header-container">
+
+        <a href="index.html" class="logo">
+            LOST <span>PLACES</span>
+        </a>
+
+        <nav class="nav">
+            <a href="index.html">Главная</a>
+            <a href="glavnay.html">Карта</a>
+            <a href="archive.html">Архив</a>
+            <a href="help.html" class="active">Помощь</a>
+        </nav>
+
+        <div class="header-actions">
+            <a href="profile.html" class="profile-link">Профиль</a>
+        </div>
+
+    </div>
+</header>
+
+
+<main class="help-page">
+
+    <section class="help-hero">
+
+        <div class="help-hero-label">
+            SUPPORT CENTER
+        </div>
+
+        <h1>
+            ЦЕНТР <span>ПОМОЩИ</span>
+        </h1>
+
+        <p>
+            Возник вопрос, проблема или предложение?
+            Напишите администрации LOST PLACES.
+        </p>
+
+    </section>
+
+
+    <section class="help-content">
+
+        <div class="help-info">
+
+            <div class="help-info-card">
+                <div class="help-info-number">01</div>
+
+                <h3>ЗАДАЙТЕ ВОПРОС</h3>
+
+                <p>
+                    Создайте обращение и опишите проблему,
+                    с которой столкнулись на сайте.
+                </p>
+            </div>
+
+            <div class="help-info-card">
+                <div class="help-info-number">02</div>
+
+                <h3>ОЖИДАЙТЕ ОТВЕТА</h3>
+
+                <p>
+                    Администратор прочитает обращение
+                    и ответит вам.
+                </p>
+            </div>
+
+            <div class="help-info-card">
+                <div class="help-info-number">03</div>
+
+                <h3>ОБЩАЙТЕСЬ</h3>
+
+                <p>
+                    Продолжайте переписку внутри
+                    созданного обращения.
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="help-workspace">
+
+            <div class="help-sidebar">
+
+                <div class="help-sidebar-header">
+                    <h2>МОИ ОБРАЩЕНИЯ</h2>
+
+                    <button id="newTicketBtn" class="new-ticket-btn">
+                        + СОЗДАТЬ
+                    </button>
+                </div>
+
+                <div id="ticketsList" class="tickets-list">
+                    <div class="tickets-loading">
+                        Загрузка обращений...
+                    </div>
+                </div>
+
+            </div>
+
+
+            <div class="help-chat">
+
+                <div id="chatEmpty" class="chat-empty">
+
+                    <div class="chat-empty-icon">
+                        ?
+                    </div>
+
+                    <h2>СЛУЖБА ПОДДЕРЖКИ</h2>
+
+                    <p>
+                        Выберите обращение или создайте новое,
+                        чтобы начать общение.
+                    </p>
+
+                </div>
+
+
+                <div id="chatContent" class="chat-content hidden">
+
+                    <div class="chat-header">
+
+                        <div>
+                            <div class="chat-header-label">
+                                ОБРАЩЕНИЕ
+                            </div>
+
+                            <h2 id="chatTicketTitle">
+                                Обращение
+                            </h2>
+                        </div>
+
+                        <span id="chatTicketStatus" class="ticket-status">
+                            Открыто
+                        </span>
+
+                    </div>
+
+
+                    <div id="messagesContainer" class="messages-container">
+                    </div>
+
+
+                    <form id="messageForm" class="message-form">
+
+                        <textarea
+                            id="messageInput"
+                            placeholder="Напишите сообщение..."
+                            maxlength="5000"
+                            required
+                        ></textarea>
+
+                        <button type="submit" id="sendMessageBtn">
+                            ОТПРАВИТЬ
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<div id="newTicketModal" class="help-modal hidden">
+
+    <div class="help-modal-content">
+
+        <button id="closeTicketModal" class="modal-close">
+            &times;
+        </button>
+
+        <div class="help-hero-label">
+            NEW REQUEST
+        </div>
+
+        <h2>НОВОЕ ОБРАЩЕНИЕ</h2>
+
+        <form id="newTicketForm">
+
+            <label for="ticketSubject">
+                Тема обращения
+            </label>
+
+            <input
+                type="text"
+                id="ticketSubject"
+                maxlength="150"
+                placeholder="Например: проблема с профилем"
+                required
+            >
+
+            <label for="ticketMessage">
+                Сообщение
+            </label>
+
+            <textarea
+                id="ticketMessage"
+                maxlength="5000"
+                placeholder="Опишите вашу проблему..."
+                required
+            ></textarea>
+
+            <button type="submit">
+                СОЗДАТЬ ОБРАЩЕНИЕ
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<script src="js/help.js"></script>
+
+</body>
+</html>

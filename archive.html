@@ -1,0 +1,1277 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Архив мест — LOST PLACES</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #0b0c0d;
+    --panel: #141516;
+    --panel-light: #1c1d1e;
+    --orange: #ed762b;
+    --white: #f3f1ed;
+    --muted: #929292;
+    --border: rgba(255,255,255,.09);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Manrope', sans-serif;
+    overflow-x: hidden;
+}
+
+button, input, select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* HEADER */
+
+.header {
+    height: 82px;
+    padding: 0 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(11,12,13,.92);
+    backdrop-filter: blur(18px);
+}
+
+.logo {
+    font-family: 'Oswald', sans-serif;
+    font-size: 27px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-decoration: none;
+    color: var(--white);
+}
+
+.logo span {
+    color: var(--orange);
+}
+
+.nav {
+    display: flex;
+    gap: 34px;
+    align-items: center;
+}
+
+.nav a {
+    text-decoration: none;
+    color: #aaa;
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: .25s;
+}
+
+.nav a:hover,
+.nav a.active {
+    color: var(--orange);
+}
+
+.profile {
+    width: 39px;
+    height: 39px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: var(--white);
+    text-decoration: none;
+    font-size: 17px;
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 26px;
+}
+
+/* MAIN */
+
+.container {
+    width: min(1320px, 86%);
+    margin: auto;
+}
+
+/* INTRO */
+
+.intro {
+    padding-top: 95px;
+    padding-bottom: 65px;
+    position: relative;
+    isolation: isolate;
+}
+
+.intro::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+
+    left: calc((100vw - 100%) / -2);
+    width: 100vw;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(11, 12, 13, .98) 0%,
+            rgba(11, 12, 13, .85) 35%,
+            rgba(11, 12, 13, .35) 75%,
+            rgba(11, 12, 13, .55) 100%
+        ),
+        linear-gradient(
+            0deg,
+            #0b0c0d 0%,
+            transparent 45%
+        ),
+        url("../img/archive-hero.jpg") center 45% / cover no-repeat;
+
+    z-index: -1;
+    pointer-events: none;
+}
+
+.eyebrow {
+    color: var(--orange);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 23px;
+}
+
+.intro-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 35px;
+}
+
+.intro h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(54px, 8vw, 105px);
+    line-height: .99;
+    font-weight: 500;
+    letter-spacing: -2px;
+    text-shadow: 0 8px 35px rgba(0, 0, 0, .5);  
+}
+
+.intro h1 span {
+    color: var(--orange);
+}
+
+.intro-description {
+    max-width: 350px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+    padding-bottom: 9px;
+}
+
+.stats {
+    display: flex;
+    gap: 55px;
+    margin-top: 55px;
+    padding-top: 28px;
+    border-top: 1px solid var(--border);
+}
+
+.stat-number {
+    font-family: 'Oswald', sans-serif;
+    font-size: 35px;
+    color: var(--orange);
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-top: 3px;
+}
+
+/* FILTERS */
+
+.catalog-section {
+    padding-bottom: 110px;
+}
+
+.catalog-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.section-label {
+    font-family: 'Oswald', sans-serif;
+    font-size: 24px;
+    letter-spacing: .5px;
+}
+
+.catalog-count {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.filter-panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    padding: 19px;
+    border-radius: 5px;
+    margin-bottom: 30px;
+}
+
+.filter-main {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.search-box {
+    flex: 1;
+    position: relative;
+}
+
+.search-box span {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--orange);
+    font-size: 19px;
+}
+
+.search-box input {
+    width: 100%;
+    background: #202122;
+    border: 1px solid transparent;
+    padding: 15px 15px 15px 45px;
+    color: white;
+    outline: none;
+    border-radius: 3px;
+    font-size: 12px;
+    transition: .25s;
+}
+
+.search-box input:focus {
+    border-color: var(--orange);
+}
+
+.filter-select {
+    background: #202122;
+    border: 1px solid transparent;
+    padding: 15px;
+    color: #bbb;
+    outline: none;
+    border-radius: 3px;
+    font-size: 12px;
+    min-width: 165px;
+}
+
+.filter-select option {
+    background: #202122;
+}
+
+.category-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 18px;
+}
+
+.category-btn {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: #999;
+    padding: 9px 16px;
+    border-radius: 2px;
+    font-size: 10px;
+    letter-spacing: .5px;
+    transition: .25s;
+}
+
+.category-btn:hover {
+    border-color: var(--orange);
+    color: white;
+}
+
+.category-btn.active {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: #111;
+    font-weight: 800;
+}
+
+/* CARDS */
+
+.places-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 23px;
+}
+
+.place-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transition: transform .4s ease, border-color .4s ease, box-shadow .4s ease;
+    animation: appear .55s both;
+}
+
+.place-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(237, 118, 43, .65);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, .35),
+                0 0 25px rgba(237, 118, 43, .07);
+}
+
+.place-card.featured {
+    grid-column: span 2;
+}
+
+.card-image {
+    height: 270px;
+    position: relative;
+    overflow: hidden;
+    background: #222;
+}
+
+.featured .card-image {
+    height: 350px;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .8s ease, filter .5s ease;
+    filter: brightness(.75) saturate(.85);
+}
+
+.place-card:hover .card-image img {
+    transform: scale(1.07);
+    filter: brightness(1) saturate(1.1);
+}
+
+.card-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, rgba(0,0,0,.65), transparent 65%);
+    pointer-events: none;
+}
+
+.card-number {
+    position: absolute;
+    top: 17px;
+    left: 17px;
+    z-index: 2;
+    color: white;
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.card-category {
+    position: absolute;
+    bottom: 17px;
+    left: 17px;
+    z-index: 2;
+    background: var(--orange);
+    color: #111;
+    padding: 6px 10px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.favorite-btn {
+    position: absolute;
+    top: 13px;
+    right: 13px;
+    z-index: 3;
+    border: 1px solid rgba(255,255,255,.35);
+    background: rgba(0,0,0,.4);
+    color: white;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    font-size: 18px;
+    transition: .25s;
+}
+
+.favorite-btn:hover,
+.favorite-btn.saved {
+    background: var(--orange);
+    color: #111;
+    border-color: var(--orange);
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card-location {
+    color: var(--orange);
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.card-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 29px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    transition: color .3s ease;
+}
+
+.place-card:hover .card-title {
+    color: var(--orange);
+}
+
+.featured .card-title {
+    font-size: 36px;
+}
+
+.card-description {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    min-height: 44px;
+}
+
+.card-footer {
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+    padding-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-years {
+    font-size: 10px;
+    color: #888;
+}
+
+.explore-link {
+    color: var(--orange);
+    font-size: 11px;
+    text-decoration: none;
+    font-weight: 800;
+    letter-spacing: .5px;
+    transition: .25s;
+}
+
+.explore-link:hover {
+    color: white;
+}
+
+.explore-link span {
+    font-size: 16px;
+    margin-left: 5px;
+}
+
+/* EMPTY */
+
+.empty-state {
+    display: none;
+    padding: 75px 20px;
+    text-align: center;
+    border: 1px dashed var(--border);
+    color: var(--muted);
+}
+
+.empty-state h3 {
+    color: white;
+    font-family: 'Oswald', sans-serif;
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+/* LOAD MORE */
+
+.load-area {
+    text-align: center;
+    margin-top: 50px;
+}
+
+.load-btn {
+    border: 1px solid var(--orange);
+    background: transparent;
+    color: var(--orange);
+    padding: 16px 38px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    transition: .3s;
+}
+
+.load-btn:hover {
+    background: var(--orange);
+    color: #111;
+}
+
+/* FOOTER */
+
+.footer {
+    background: #101112;
+    border-top: 1px solid var(--border);
+    padding: 55px 7% 25px;
+}
+
+.footer-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    padding-bottom: 40px;
+}
+
+.footer-description {
+    max-width: 310px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin-top: 15px;
+}
+
+.footer-links {
+    display: flex;
+    gap: 30px;
+    flex-wrap: wrap;
+    align-items: start;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #aaa;
+    font-size: 11px;
+}
+
+.footer-links a:hover {
+    color: var(--orange);
+}
+
+.footer-bottom {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    color: #666;
+    font-size: 10px;
+}
+
+/* ANIMATIONS */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 950px) {
+    .places-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .place-card.featured {
+        grid-column: span 2;
+    }
+
+    .intro-content {
+        display: block;
+    }
+
+    .intro-description {
+        margin-top: 25px;
+    }
+}
+
+@media(max-width: 650px) {
+    .header {
+        height: 70px;
+        padding: 0 6%;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #111;
+        flex-direction: column;
+        padding: 25px;
+        gap: 25px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav.open {
+        display: flex;
+    }
+
+    .profile {
+        display: none;
+    }
+
+    .container {
+        width: 90%;
+    }
+
+    .intro {
+        padding-top: 65px;
+    }
+
+    .intro h1 {
+        font-size: 57px;
+    }
+
+    .stats {
+        gap: 25px;
+        flex-wrap: wrap;
+    }
+
+    .filter-main {
+        flex-direction: column;
+    }
+
+    .search-box,
+    .filter-select {
+        width: 100%;
+    }
+
+    .places-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .place-card.featured {
+        grid-column: span 1;
+    }
+
+    .featured .card-image,
+    .card-image {
+        height: 240px;
+    }
+
+    .featured .card-title {
+        font-size: 29px;
+    }
+
+    .footer-top {
+        flex-direction: column;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header class="header">
+    <a href="index.html" class="logo">LOST<span>.</span>PLACES</a>
+
+    <nav class="nav" id="nav">
+        <a href="index.html" class="active">Главная</a>
+        <a href="glavnay.html">Карта</a>
+        <a href="archive.html">Архив</a>
+        <a href="help.html">Помощь</a>
+    </nav>
+    </nav>
+        
+    </nav>
+
+    <a href="profile.html" class="profile" title="Профиль">◉</a>
+    <button class="menu-btn" id="menuBtn">☰</button>
+</header>
+
+
+<main class="container">
+
+    <!-- INTRO -->
+
+    <section class="intro">
+
+        <div class="eyebrow">ИССЛЕДОВАТЕЛЬСКИЙ АРХИВ / 001</div>
+
+        <div class="intro-content">
+
+            <h1>
+                ЗАБЫТЫЕ<br>
+                МЕСТА МИРА<span>.</span>
+            </h1>
+
+            <p class="intro-description">
+                Коллекция историй, архитектуры и воспоминаний
+                о местах, которые когда-то были частью жизни
+                людей, но со временем оказались забыты.
+            </p>
+
+        </div>
+
+        <div class="stats">
+
+            <div>
+                <div class="stat-number" id="totalPlaces">08</div>
+                <div class="stat-label">ОБЪЕКТОВ В АРХИВЕ</div>
+            </div>
+
+            <div>
+                <div class="stat-number">42</div>
+                <div class="stat-label">СТРАНЫ МИРА</div>
+            </div>
+
+            <div>
+                <div class="stat-number">06</div>
+                <div class="stat-label">КАТЕГОРИЙ</div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CATALOG -->
+
+    <section class="catalog-section">
+
+        <div class="catalog-top">
+            <h2 class="section-label">КАТАЛОГ ОБЪЕКТОВ</h2>
+            <div class="catalog-count" id="resultCount">НАЙДЕНО: 08</div>
+        </div>
+
+
+        <!-- FILTERS -->
+
+        <div class="filter-panel">
+
+            <div class="filter-main">
+
+                <div class="search-box">
+                    <span>⌕</span>
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Поиск по названию или стране..."
+                    >
+                </div>
+
+              <select class="filter-select" id="countryFilter">
+    <option value="all">Все страны</option>
+</select>
+
+                <select class="filter-select" id="sortFilter">
+                    <option value="default">По умолчанию</option>
+                    <option value="name">По названию</option>
+                    <option value="oldest">Сначала старые</option>
+                    <option value="newest">Сначала новые</option>
+                </select>
+
+            </div>
+
+           <div class="category-list" id="categoryList">
+    <button class="category-btn active" data-category="all">
+        ВСЕ МЕСТА
+    </button>
+</div>
+
+        </div>
+
+
+        <!-- CARDS -->
+
+        <div class="places-grid" id="placesGrid"></div>
+
+        <div class="empty-state" id="emptyState">
+            <h3>НИЧЕГО НЕ НАЙДЕНО</h3>
+            <p>Попробуйте изменить параметры поиска.</p>
+        </div>
+
+        <div class="load-area">
+            <button class="load-btn" id="loadMore">
+                ПОКАЗАТЬ ЕЩЁ ↓
+            </button>
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="footer">
+
+    <div class="footer-top">
+
+        <div>
+            <a href="index.html" class="logo">LOST<span>.</span>PLACES</a>
+
+            <p class="footer-description">
+                Исследовательская платформа, посвящённая
+                истории забытых мест и архитектурному наследию
+                разных уголков мира.
+            </p>
+        </div>
+
+        <div class="footer-links">
+            <a href="index.html">Карта мира</a>
+            <a href="archive.html">Архив</a>
+            <a href="gallery.html">Галерея</a>
+            <a href="challenges.html">Задания</a>
+            <a href="community.html">Сообщество</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <span>© 2026 LOST PLACES</span>
+        <span>ИСТОРИЯ НЕ ДОЛЖНА БЫТЬ ЗАБЫТА.</span>
+    </div>
+
+</footer>
+
+
+<script>
+
+// ДАННЫЕ ОБЪЕКТОВ
+
+let places = [];
+
+async function loadPlaces() {
+    try {
+        const response = await fetch("/api/places");
+
+        if (!response.ok) {
+            throw new Error("Ошибка получения объектов");
+        }
+
+        const data = await response.json();
+
+       places = data.map(place => ({
+    ...place,
+    category: place.category_slug,
+    categoryName: place.category,
+    founded: place.founded_year,
+    abandoned: place.abandoned_year,
+    image: place.cover_image
+}));
+
+// Обновляем количество объектов
+document.getElementById("totalPlaces").textContent =
+    String(places.length).padStart(2, "0");
+
+// Отображаем карточки
+renderPlaces();
+
+    } catch (error) {
+        console.error(error);
+        document.getElementById("placesGrid").textContent =
+            "Не удалось загрузить архив.";
+    }
+}
+
+async function loadFavorites() {
+    try {
+        const response = await fetch("/api/user/favorites");
+
+        if (response.status === 401) {
+            favorites = [];
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error("Ошибка загрузки избранного");
+        }
+
+        const data = await response.json();
+
+        favorites = data.places.map(place => Number(place.id));
+
+    } catch (error) {
+        console.error("Ошибка загрузки избранного:", error);
+        favorites = [];
+    }
+}
+
+loadFavorites().then(() => {
+    loadPlaces();
+});
+
+
+// СОСТОЯНИЕ ФИЛЬТРОВ
+
+let activeCategory = "all";
+let visibleCount = 8;
+
+// ЗАГРУЗКА СТРАН И КАТЕГОРИЙ ИЗ БАЗЫ ДАННЫХ
+
+async function loadFilters() {
+
+    try {
+
+        const response = await fetch("/api/filters");
+
+        if (!response.ok) {
+            throw new Error("Ошибка загрузки фильтров");
+        }
+
+        const data = await response.json();
+
+        // ЗАГРУЖАЕМ СТРАНЫ
+
+        const countryFilter = document.getElementById("countryFilter");
+
+        data.countries.forEach(country => {
+
+            const option = document.createElement("option");
+
+            option.value = country.name;
+            option.textContent = country.name;
+
+            countryFilter.appendChild(option);
+
+        });
+
+
+        // ЗАГРУЖАЕМ КАТЕГОРИИ
+
+        const categoryList = document.getElementById("categoryList");
+
+        data.categories.forEach(category => {
+
+            const button = document.createElement("button");
+
+            button.className = "category-btn";
+            button.dataset.category = category.slug;
+            button.textContent = category.name.toUpperCase();
+
+            categoryList.appendChild(button);
+
+        });
+
+    } catch (error) {
+
+        console.error("Ошибка фильтров:", error);
+
+    }
+
+}
+loadFilters();
+
+let favorites = [];
+
+
+// СОЗДАНИЕ КАРТОЧЕК
+
+function createCard(place) {
+
+    const isFavorite = favorites.includes(place.id);
+
+    return `
+        <article class="place-card ${place.featured ? "featured" : ""}">
+
+            <div class="card-image">
+
+                <img
+                    src="${place.image}"
+                    alt="${place.title}"
+                    loading="lazy"
+                >
+
+                <div class="card-number">
+                    LP / ${String(place.id).padStart(3, "0")}
+                </div>
+
+                <div class="card-category">
+    ${place.categoryName || "БЕЗ КАТЕГОРИИ"}
+</div>
+
+                <button
+                    class="favorite-btn ${isFavorite ? "saved" : ""}"
+                    onclick="toggleFavorite(${place.id})"
+                    aria-label="Добавить в избранное"
+                >
+                    ${isFavorite ? "♥" : "♡"}
+                </button>
+
+            </div>
+
+            <div class="card-content">
+
+                <div class="card-location">
+    ${(place.country || "СТРАНА НЕ УКАЗАНА").toUpperCase()}
+</div>
+
+                <h3 class="card-title">
+                    ${place.title}
+                </h3>
+
+                <p class="card-description">
+                    ${place.description}
+                </p>
+
+                <div class="card-footer">
+
+                    <div class="card-years">
+                        ${place.founded} — ${place.abandoned}
+                    </div>
+
+                    <a
+                        href="place.html?id=${place.id}"
+                        class="explore-link"
+                    >
+                        ИССЛЕДОВАТЬ <span>↗</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+    `;
+}
+
+
+// ФИЛЬТРАЦИЯ
+
+function renderPlaces() {
+
+    const search = document
+        .getElementById("searchInput")
+        .value.toLowerCase()
+        .trim();
+
+    const country = document
+        .getElementById("countryFilter")
+        .value;
+
+    const sort = document
+        .getElementById("sortFilter")
+        .value;
+
+    let filtered = places.filter(place => {
+
+       const matchesCategory =
+    activeCategory === "all" ||
+    place.category === activeCategory;
+
+const matchesCountry =
+    country === "all" ||
+    place.country === country;
+
+const matchesSearch =
+    (place.title || "").toLowerCase().includes(search) ||
+    (place.country || "").toLowerCase().includes(search) ||
+    (place.description || "").toLowerCase().includes(search);
+
+return matchesCategory && matchesCountry && matchesSearch;
+
+    });
+
+
+    // СОРТИРОВКА
+
+    if (sort === "name") {
+        filtered.sort((a, b) =>
+            a.title.localeCompare(b.title, "ru")
+        );
+    }
+
+    if (sort === "oldest") {
+        filtered.sort((a, b) =>
+            a.founded - b.founded
+        );
+    }
+
+    if (sort === "newest") {
+        filtered.sort((a, b) =>
+            b.founded - a.founded
+        );
+    }
+
+
+    const grid = document.getElementById("placesGrid");
+    const empty = document.getElementById("emptyState");
+
+    const visiblePlaces = filtered.slice(0, visibleCount);
+
+    grid.innerHTML = visiblePlaces
+        .map(createCard)
+        .join("");
+
+    document.getElementById("resultCount").textContent =
+        `НАЙДЕНО: ${filtered.length}`;
+
+    empty.style.display =
+        filtered.length === 0 ? "block" : "none";
+
+    document.getElementById("loadMore").style.display =
+        filtered.length > visibleCount ? "inline-block" : "none";
+
+}
+
+
+// ИЗБРАННОЕ
+
+// ИЗБРАННОЕ — СОХРАНЕНИЕ В PostgreSQL
+
+async function toggleFavorite(id) {
+    try {
+        const response = await fetch(`/api/places/${id}/favorite`, {
+            method: "POST"
+        });
+
+        if (response.status === 401) {
+            alert("Войдите в аккаунт, чтобы добавлять места в избранное.");
+            return;
+        }
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            alert(data.message || "Не удалось изменить избранное.");
+            return;
+        }
+
+        if (data.favorited) {
+            favorites.push(id);
+        } else {
+            favorites = favorites.filter(item => item !== id);
+        }
+
+        renderPlaces();
+
+    } catch (error) {
+        console.error("Ошибка избранного:", error);
+        alert("Не удалось связаться с сервером.");
+    }
+}
+
+
+// КНОПКИ КАТЕГОРИЙ
+
+// ПЕРЕКЛЮЧЕНИЕ КАТЕГОРИЙ
+const categoryContainer = document.getElementById("categoryList");
+
+categoryContainer.addEventListener("click", function(event) {
+
+    // Определяем, на какую кнопку нажал пользователь
+    const button = event.target.closest(".category-btn");
+
+    // Если нажали не на кнопку категории — ничего не делаем
+    if (!button) return;
+
+    // Получаем категорию выбранной кнопки
+    activeCategory = button.dataset.category;
+
+    // Убираем активный класс у всех кнопок
+    document.querySelectorAll(".category-btn").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    // Выделяем выбранную кнопку
+    button.classList.add("active");
+
+    // Сбрасываем количество отображаемых карточек
+    visibleCount = 8;
+
+    // Обновляем список мест
+    renderPlaces();
+});
+
+
+// ПОИСК И СОРТИРОВКА
+
+document.getElementById("searchInput")
+    .addEventListener("input", () => {
+        visibleCount = 8;
+        renderPlaces();
+    });
+
+document.getElementById("countryFilter")
+    .addEventListener("change", () => {
+        visibleCount = 8;
+        renderPlaces();
+    });
+
+document.getElementById("sortFilter")
+    .addEventListener("change", () => {
+        renderPlaces();
+    });
+
+
+// ПОКАЗАТЬ ЕЩЁ
+
+document.getElementById("loadMore")
+    .addEventListener("click", () => {
+
+        visibleCount += 3;
+
+        renderPlaces();
+
+    });
+
+
+// МОБИЛЬНОЕ МЕНЮ
+
+document.getElementById("menuBtn")
+    .addEventListener("click", () => {
+
+        document.getElementById("nav")
+            .classList.toggle("open");
+
+    });
+
+
+</script>
+
+</body>
+</html>

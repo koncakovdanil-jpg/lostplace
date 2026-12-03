@@ -1,0 +1,507 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель — LOST PLACES</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <!-- БОКОВАЯ ПАНЕЛЬ -->
+        <aside class="admin-sidebar">
+
+            <a href="index.html" class="admin-logo">
+                LOST<span>PLACES</span>
+            </a>
+
+            <div class="sidebar-caption">УПРАВЛЕНИЕ САЙТОМ</div>
+
+            <nav class="admin-nav">
+
+                <button class="nav-item active" data-section="dashboard">
+                    <span>01</span>
+                    Главная
+                </button>
+
+                <button class="nav-item" data-section="places">
+                    <span>02</span>
+                    Места
+                </button>
+
+                <button class="nav-item" data-section="users">
+                    <span>03</span>
+                    Пользователи
+                </button>
+
+                <button class="nav-item" data-section="directories">
+                    <span>04</span>
+                    Категории и страны
+                </button>
+
+                <button class="nav-item" data-section="support">
+    <span>05</span>
+    Поддержка
+</button>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <a href="index.html">← Вернуться на сайт</a>
+                <span>ADMIN PANEL / 2026</span>
+            </div>
+
+        </aside>
+
+
+        <!-- ОСНОВНАЯ ОБЛАСТЬ -->
+        <main class="admin-main">
+
+            <header class="admin-header">
+                <div>
+                    <div class="admin-eyebrow">CONTROL CENTER / LOST PLACES</div>
+                    <h1>ПАНЕЛЬ <span>УПРАВЛЕНИЯ</span></h1>
+                </div>
+
+                <div class="admin-user">
+                    <div class="admin-avatar">A</div>
+                    <div>
+                        <strong>Администратор</strong>
+                        <span>Система управления</span>
+                    </div>
+                </div>
+            </header>
+
+
+            <!-- ГЛАВНАЯ -->
+            <section class="admin-section active" id="dashboard">
+
+                <div class="section-heading">
+                    <div>
+                        <div class="section-label">ОБЩАЯ ИНФОРМАЦИЯ</div>
+                        <h2>Обзор системы<span>.</span></h2>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <span>ВСЕГО МЕСТ</span>
+                        <strong id="statPlaces">—</strong>
+                        <small>Объекты архива</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>ПОЛЬЗОВАТЕЛИ</span>
+                        <strong id="statUsers">—</strong>
+                        <small>Зарегистрированные аккаунты</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>КАТЕГОРИИ</span>
+                        <strong id="statCategories">—</strong>
+                        <small>Типы объектов</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>СТРАНЫ</span>
+                        <strong id="statCountries">—</strong>
+                        <small>География архива</small>
+                    </div>
+
+                </div>
+
+                <div class="admin-welcome">
+                    <div class="section-label">LOST PLACES / ADMINISTRATION</div>
+                    <h3>Управляйте миром<br>забытых мест<span>.</span></h3>
+                    <p>
+                        Здесь вы можете управлять объектами архива,
+                        пользователями и основными данными проекта.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- УПРАВЛЕНИЕ МЕСТАМИ -->
+            <section class="admin-section" id="places">
+
+                <div class="section-heading">
+                    <div>
+                        <div class="section-label">АРХИВ ОБЪЕКТОВ</div>
+                        <h2>Управление местами<span>.</span></h2>
+                    </div>
+
+                    <button class="admin-primary-btn" id="addPlaceBtn">
+                        + ДОБАВИТЬ МЕСТО
+                    </button>
+                </div>
+
+                <div class="admin-toolbar">
+                    <input type="text" id="placeSearch"
+                        placeholder="Поиск места...">
+                </div>
+
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>НАЗВАНИЕ</th>
+                                <th>СТРАНА</th>
+                                <th>КАТЕГОРИЯ</th>
+                                <th>ДЕЙСТВИЯ</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="placesTable">
+                            <tr>
+                                <td colspan="5">Загрузка объектов...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+
+            <!-- УПРАВЛЕНИЕ ПОЛЬЗОВАТЕЛЯМИ -->
+            <section class="admin-section" id="users">
+
+                <div class="section-heading">
+                    <div>
+                        <div class="section-label">АККАУНТЫ</div>
+                        <h2>Пользователи<span>.</span></h2>
+                    </div>
+                </div>
+
+                <div class="admin-toolbar">
+                    <input type="text" id="userSearch"
+                        placeholder="Поиск пользователя...">
+                </div>
+
+                <div class="admin-table-wrapper">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>ИМЯ</th>
+                                <th>EMAIL</th>
+                                <th>РОЛЬ</th>
+                                <th>СТАТУС</th>
+                                <th>ДЕЙСТВИЯ</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="usersTable">
+                            <tr>
+                                <td colspan="6">Загрузка пользователей...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+
+            <!-- КАТЕГОРИИ И СТРАНЫ -->
+            <section class="admin-section" id="directories">
+
+                <div class="section-heading">
+                    <div>
+                        <div class="section-label">СПРАВОЧНИКИ</div>
+                        <h2>Категории и страны<span>.</span></h2>
+                    </div>
+                </div>
+
+                <div class="directories-grid">
+
+    <div class="directory-card">
+        <div class="directory-header">
+            <h3>Категории</h3>
+
+            <button class="admin-primary-btn" id="addCategoryBtn">
+                + ДОБАВИТЬ
+            </button>
+        </div>
+
+        <div id="categoriesList">
+            Загрузка категорий...
+        </div>
+    </div>
+
+    <div class="directory-card">
+        <div class="directory-header">
+            <h3>Страны</h3>
+
+            <button class="admin-primary-btn" id="addCountryBtn">
+                + ДОБАВИТЬ
+            </button>
+        </div>
+
+        <div id="countriesList">
+            Загрузка стран...
+        </div>
+    </div>
+
+</div>
+
+            </section>
+
+        </main>
+
+        <!-- Поддержка -->
+<section class="admin-section" id="support">
+
+    <div class="section-header">
+        <div>
+            <span class="section-label">05 / SUPPORT</span>
+            <h1>Поддержка пользователей</h1>
+            <p>Обращения и сообщения пользователей сайта.</p>
+        </div>
+    </div>
+
+    <div class="support-admin-layout">
+
+        <!-- Список обращений -->
+        <div class="support-admin-sidebar">
+            <h3>Обращения</h3>
+            <div id="adminTicketsList">
+                <p class="support-loading">Загрузка обращений...</p>
+            </div>
+        </div>
+
+        <!-- Переписка -->
+        <div class="support-admin-chat">
+
+            <div id="adminSupportEmpty" class="support-admin-empty">
+                <h3>Выберите обращение</h3>
+                <p>Выберите обращение слева, чтобы открыть переписку.</p>
+            </div>
+
+            <div id="adminSupportChat" class="hidden">
+
+                <div class="support-admin-chat-header">
+                    <div>
+                        <h3 id="adminSupportSubject">Обращение</h3>
+                        <p id="adminSupportUser"></p>
+                    </div>
+                </div>
+
+                <div id="adminSupportMessages" class="support-admin-messages"></div>
+
+                <form id="adminSupportMessageForm" class="support-admin-form">
+                    <textarea
+                        id="adminSupportMessageInput"
+                        placeholder="Напишите ответ пользователю..."
+                        required
+                    ></textarea>
+
+                    <button type="submit" class="admin-btn">
+                        Отправить ответ
+                    </button>
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+    </div>
+
+    <script src="js/admin.js"></script>
+
+
+    <!-- Окно добавления места -->
+<div class="modal" id="addPlaceModal">
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Добавить новое место</h2>
+            <button type="button" id="closePlaceModal">&times;</button>
+        </div>
+
+        <form id="addPlaceForm">
+
+            <label>Название места *</label>
+            <input type="text" name="title" required>
+
+            <label>Страна</label>
+            <select name="country_id" id="placeCountry">
+                <option value="">Выберите страну</option>
+            </select>
+
+            <label>Категория</label>
+            <select name="category_id" id="placeCategory">
+                <option value="">Выберите категорию</option>
+            </select>
+
+            <label>Описание</label>
+            <textarea name="description"></textarea>
+
+            <label>История</label>
+            <textarea name="history"></textarea>
+
+            <div class="form-grid">
+                <div>
+                    <label>Год основания</label>
+                    <input type="number" name="founded_year" min="1" max="2100">
+
+                </div>
+
+                <div>
+                    <label>Год заброшенности</label>
+                    <input type="number" name="abandoned_year" min="1" max="2100">
+                </div>
+            </div>
+
+            <div class="form-grid">
+                <div>
+                    <label>Широта</label>
+                    <input
+    type="number"
+    step="any"
+    min="-90"
+    max="90"
+    name="latitude"
+    placeholder="Например: 51.7682"
+>
+                </div>
+
+                <div>
+                    <label>Долгота</label>
+                    <input
+    type="number"
+    step="any"
+    min="-180"
+    max="180"
+    name="longitude"
+    placeholder="Например: 55.0969"
+>
+                </div>
+            </div>
+
+            <label>Фотография места</label>
+
+<input
+    type="file"
+    id="placeImage"
+    name="placeImage"
+    accept="image/jpeg,image/png,image/webp"
+>
+
+<div id="placeImagePreview" class="place-image-preview">
+    <span>ПРЕДПРОСМОТР ФОТОГРАФИИ</span>
+</div>
+
+            <button type="submit" class="add-btn">
+                Сохранить место
+            </button>
+
+        </form>
+    </div>
+</div>
+<!-- Окно добавления и редактирования справочников -->
+<div class="modal" id="directoryModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2 id="directoryModalTitle">Добавить элемент</h2>
+
+            <button type="button" id="closeDirectoryModal">
+                &times;
+            </button>
+        </div>
+
+        <form id="directoryForm">
+
+            <label id="directoryNameLabel">Название</label>
+
+            <input
+                type="text"
+                id="directoryName"
+                name="name"
+                placeholder="Введите название"
+                required
+                maxlength="100"
+            >
+
+            <button type="submit" class="add-btn" id="directorySubmitBtn">
+                Сохранить
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+<!-- Окно информации о пользователе -->
+<div class="modal" id="userInfoModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Информация об аккаунте</h2>
+
+            <button type="button" id="closeUserInfoModal">
+                &times;
+            </button>
+        </div>
+
+        <div class="user-info-content">
+
+            <div class="user-info-avatar" id="userInfoAvatar">
+                U
+            </div>
+
+            <div class="user-info-row">
+                <span>ID аккаунта</span>
+                <strong id="userInfoId">—</strong>
+            </div>
+
+            <div class="user-info-row">
+                <span>Имя пользователя</span>
+                <strong id="userInfoName">—</strong>
+            </div>
+
+            <div class="user-info-row">
+                <span>Email</span>
+                <strong id="userInfoEmail">—</strong>
+            </div>
+
+            <div class="user-info-row">
+                <span>Роль</span>
+                <strong id="userInfoRole">—</strong>
+            </div>
+
+            <div class="user-info-row">
+                <span>Статус</span>
+                <strong id="userInfoStatus">—</strong>
+            </div>
+
+            <div class="user-info-row">
+                <span>Дата регистрации</span>
+                <strong id="userInfoDate">—</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+</body>
+</html>

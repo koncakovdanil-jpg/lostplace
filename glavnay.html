@@ -1,0 +1,602 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOST PLACES — Interactive Map</title>
+
+<link rel="stylesheet" href="css/glavnay.css">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+
+<link href="https://unpkg.com/maplibre-gl@6.18.0/dist/maplibre-gl.css" rel="stylesheet">
+
+</head>
+
+<body>
+
+<header class="header">
+    <div>
+        <div class="logo">LOST<span>PLACES</span></div>
+        <div class="logo-sub">EXPLORE THE FORGOTTEN</div>
+    </div>
+    <nav>
+        <a href="index.html" class="active">Главная</a>
+        <a href="glavnay.html">Карта</a>
+        <a href="archive.html">Архив</a>
+        <a href="help.html">Помощь</a>
+    </nav>
+
+    <div class="header-right">
+        <div class="status">
+            <span class="status-dot"></span>
+            INTERACTIVE ARCHIVE
+        </div>
+        <span>WORLD MAP / 001</span>
+    </div>
+</header>
+
+<div class="layout">
+
+    <aside class="sidebar">
+
+        <div class="eyebrow">DISCOVER THE UNKNOWN</div>
+
+        <h1>МИР<br><span>ЗАБЫТЫХ</span><br>МЕСТ</h1>
+
+        <p class="description">
+            Исследуй заброшенные города, сооружения и
+            исторические места со всего мира.
+        </p>
+
+        <input
+            type="text"
+            class="search"
+            id="search"
+            placeholder="Поиск по названию или стране..."
+        >
+
+        <div class="section-label">КАТЕГОРИИ</div>
+
+        <div class="filters">
+            <button class="filter active" data-category="all">Все места</button>
+            <button class="filter" data-category="city">Города</button>
+            <button class="filter" data-category="factory">Промышленность</button>
+            <button class="filter" data-category="architecture">Архитектура</button>
+            <button class="filter" data-category="island">Острова</button>
+        </div>
+
+        <div class="objects-header">
+            <div class="section-label">ОБЪЕКТЫ АРХИВА</div>
+            <div class="count" id="count">04 ОБЪЕКТА</div>
+        </div>
+
+        <div class="place-list" id="placeList"></div>
+
+    </aside>
+
+    <main class="map-area">
+
+        <div id="map"></div>
+        <canvas id="fogCanvas"></canvas>
+
+        <div class="map-heading">
+            <strong>GLOBAL EXPLORATION</strong>
+            <span>LOST PLACES DATABASE</span>
+        </div>
+
+        <div class="info-panel" id="infoPanel">
+            <button class="info-close" id="closeInfo">×</button>
+            <small id="infoCategory">LOCATION</small>
+            <h2 id="infoTitle">Название места</h2>
+            <p id="infoDescription"></p>
+        </div>
+
+        <button class="map-reset" id="resetMap">
+            ↺ ОБЗОР МИРА
+        </button>
+
+    </main>
+
+</div>
+
+<script type="module">
+
+import * as maplibregl from
+'https://unpkg.com/maplibre-gl@6.18.0/dist/maplibre-gl.mjs';
+
+const places = [
+    {
+        id: 1,
+        name: 'Припять',
+        country: 'Украина',
+        category: 'city',
+        categoryName: 'Заброшенный город',
+        coordinates: [30.0542, 51.4045],
+        description: 'Город, оставленный жителями после аварии на Чернобыльской АЭС.'
+    },
+    {
+        id: 2,
+        name: 'Остров Хасима',
+        country: 'Япония',
+        category: 'island',
+        categoryName: 'Заброшенный остров',
+        coordinates: [129.738, 32.6278],
+        description: 'Бывший промышленный остров, известный плотной застройкой и историей добычи угля.'
+    },
+    {
+        id: 3,
+        name: 'Крако',
+        country: 'Италия',
+        category: 'city',
+        categoryName: 'Исторический город',
+        coordinates: [16.439, 40.3789],
+        description: 'Средневековое поселение на холме, покинутое жителями из-за природных угроз.'
+    },
+    {
+        id: 4,
+        name: 'Бузлуджа',
+        country: 'Болгария',
+        category: 'architecture',
+        categoryName: 'Архитектурный объект',
+        coordinates: [25.393, 42.733],
+        description: 'Монументальное здание на вершине горы, известное необычной архитектурой.'
+    }
+];
+
+let activeCategory = 'all';
+let markers = {};
+let activePlace = null;
+
+const map = new maplibregl.Map({
+    container: 'map',
+
+    style: 'https://tiles.openfreemap.org/styles/bright',
+
+    center: [20, 30],
+    zoom: 1.7,
+
+    minZoom: 1.5,
+    maxZoom: 18,
+
+    attributionControl: true
+});
+
+// Система тумана исследованных территорий
+const fogCanvas = document.getElementById("fogCanvas");
+const fogContext = fogCanvas.getContext("2d");
+
+let researchedPlaces = [];
+
+function drawFog() {
+    const width = map.getContainer().clientWidth;
+    const height = map.getContainer().clientHeight;
+    const pixelRatio = window.devicePixelRatio || 1;
+
+    fogCanvas.width = width * pixelRatio;
+    fogCanvas.height = height * pixelRatio;
+
+    fogCanvas.style.width = width + "px";
+    fogCanvas.style.height = height + "px";
+
+    fogContext.setTransform(
+        pixelRatio, 0, 0, pixelRatio, 0, 0
+    );
+
+    // Покрываем карту туманом
+    fogContext.globalCompositeOperation = "source-over";
+    fogContext.fillStyle = "rgba(5, 8, 10, 0.78)";
+    fogContext.fillRect(0, 0, width, height);
+
+    // Открываем территории исследованных мест
+    researchedPlaces.forEach(place => {
+        const latitude = Number(place.latitude);
+        const longitude = Number(place.longitude);
+
+        if (!Number.isFinite(latitude) ||
+            !Number.isFinite(longitude)) return;
+
+        const point = map.project([longitude, latitude]);
+
+        const radius = Math.min(
+            140,
+            55 + (map.getZoom() - 1.7) * 8
+        );
+
+        const gradient = fogContext.createRadialGradient(
+            point.x, point.y, 0,
+            point.x, point.y, radius
+        );
+
+        gradient.addColorStop(0, "rgba(0,0,0,1)");
+        gradient.addColorStop(0.65, "rgba(0,0,0,0.85)");
+        gradient.addColorStop(1, "rgba(0,0,0,0)");
+
+        fogContext.globalCompositeOperation = "destination-out";
+
+        fogContext.fillStyle = gradient;
+
+        fogContext.beginPath();
+        fogContext.arc(
+            point.x,
+            point.y,
+            radius,
+            0,
+            Math.PI * 2
+        );
+        fogContext.fill();
+    });
+
+    fogContext.globalCompositeOperation = "source-over";
+}
+
+// Получаем исследованные места пользователя
+async function loadResearchFog() {
+    try {
+        const response = await fetch("/api/user/researched-places");
+
+        if (!response.ok) {
+            return;
+        }
+
+        const data = await response.json();
+
+        researchedPlaces = data.places || [];
+
+        drawFog();
+
+    } catch (error) {
+        console.error("Ошибка загрузки тумана:", error);
+    }
+}
+
+// Перерисовываем туман при перемещении карты
+map.on("move", drawFog);
+map.on("zoom", drawFog);
+map.on("resize", drawFog);
+
+map.addControl(
+    new maplibregl.NavigationControl(),
+    'top-right'
+);
+
+map.addControl(
+    new maplibregl.ScaleControl({
+        maxWidth: 100,
+        unit: 'metric'
+    }),
+    'bottom-right'
+);
+
+
+function customizeMap() {
+
+    const layers = map.getStyle().layers;
+
+    layers.forEach(layer => {
+
+        const id = layer.id.toLowerCase();
+
+        try {
+
+            if (layer.type === 'background') {
+                map.setPaintProperty(
+                    layer.id,
+                    'background-color',
+                    '#090909'
+                );
+            }
+
+            if (
+                layer.type === 'fill' &&
+                /water|ocean|lake|river/.test(id)
+            ) {
+                map.setPaintProperty(
+                    layer.id,
+                    'fill-color',
+                    '#111820'
+                );
+            }
+
+            if (
+                layer.type === 'fill' &&
+                /park|forest|landcover|grass/.test(id)
+            ) {
+                map.setPaintProperty(
+                    layer.id,
+                    'fill-color',
+                    '#151a17'
+                );
+            }
+
+            if (
+                layer.type === 'fill' &&
+                /building/.test(id)
+            ) {
+                map.setPaintProperty(
+                    layer.id,
+                    'fill-color',
+                    '#282522'
+                );
+
+                if (
+                    map.getPaintProperty(layer.id, 'fill-outline-color') !== undefined
+                ) {
+                    map.setPaintProperty(
+                        layer.id,
+                        'fill-outline-color',
+                        '#39322d'
+                    );
+                }
+            }
+
+            if (
+                layer.type === 'line' &&
+                /road|transportation|street|highway|bridge/.test(id)
+            ) {
+                map.setPaintProperty(
+                    layer.id,
+                    'line-color',
+                    '#a3542c'
+                );
+
+                map.setPaintProperty(
+                    layer.id,
+                    'line-opacity',
+                    0.75
+                );
+            }
+
+            if (
+                layer.type === 'line' &&
+                /boundary|admin/.test(id)
+            ) {
+                map.setPaintProperty(
+                    layer.id,
+                    'line-color',
+                    '#714329'
+                );
+
+                map.setPaintProperty(
+                    layer.id,
+                    'line-opacity',
+                    0.7
+                );
+            }
+
+            if (layer.type === 'symbol') {
+
+                if (
+                    map.getLayoutProperty(
+                        layer.id,
+                        'text-field'
+                    ) !== undefined
+                ) {
+
+                    map.setPaintProperty(
+                        layer.id,
+                        'text-color',
+                        '#d5d0ca'
+                    );
+
+                    map.setPaintProperty(
+                        layer.id,
+                        'text-halo-color',
+                        '#090909'
+                    );
+
+                    map.setPaintProperty(
+                        layer.id,
+                        'text-halo-width',
+                        1.5
+                    );
+                }
+            }
+
+        } catch (error) {
+            console.warn(
+                'Не удалось изменить слой:',
+                layer.id,
+                error
+            );
+        }
+
+    });
+}
+
+function createMarkers() {
+
+    places.forEach(place => {
+
+        const element = document.createElement('div');
+        element.className = 'custom-marker';
+
+        const marker = new maplibregl.Marker({
+            element: element,
+            anchor: 'center'
+        })
+        .setLngLat(place.coordinates)
+        .addTo(map);
+
+        marker.getElement().addEventListener('click', () => {
+            selectPlace(place);
+        });
+
+        markers[place.id] = marker;
+
+    });
+
+}
+
+function selectPlace(place) {
+
+    activePlace = place;
+
+    map.flyTo({
+        center: place.coordinates,
+        zoom: 12,
+        speed: 0.8,
+        curve: 1.5,
+        essential: true
+    });
+
+    document.getElementById('infoCategory').textContent =
+        place.categoryName;
+
+    document.getElementById('infoTitle').textContent =
+        place.name;
+
+    document.getElementById('infoDescription').textContent =
+        place.description + ' Страна: ' + place.country + '.';
+
+    document.getElementById('infoPanel').classList.add('show');
+
+    renderPlaces();
+
+}
+
+function renderPlaces() {
+
+    const list = document.getElementById('placeList');
+    const search = document
+        .getElementById('search')
+        .value.toLowerCase()
+        .trim();
+
+    list.innerHTML = '';
+
+    const filtered = places.filter(place => {
+
+        const matchesCategory =
+            activeCategory === 'all' ||
+            place.category === activeCategory;
+
+        const matchesSearch =
+            place.name.toLowerCase().includes(search) ||
+            place.country.toLowerCase().includes(search);
+
+        return matchesCategory && matchesSearch;
+
+    });
+
+    document.getElementById('count').textContent =
+        String(filtered.length).padStart(2, '0') + ' ОБЪЕКТА';
+
+    filtered.forEach(place => {
+
+        const card = document.createElement('div');
+
+        card.className =
+            'place-card' +
+            (activePlace?.id === place.id ? ' active' : '');
+
+        card.innerHTML = `
+            <h3>${place.name}</h3>
+            <p>${place.country}</p>
+            <span class="place-category">
+                ${place.categoryName}
+            </span>
+        `;
+
+        card.addEventListener('click', () => {
+            selectPlace(place);
+        });
+
+        list.appendChild(card);
+
+    });
+
+    places.forEach(place => {
+
+        const marker = markers[place.id];
+
+        if (!marker) return;
+
+        const visible = filtered.some(
+            item => item.id === place.id
+        );
+
+        marker.getElement().style.display =
+            visible ? 'block' : 'none';
+
+    });
+
+}
+
+document.querySelectorAll('.filter').forEach(button => {
+
+    button.addEventListener('click', () => {
+
+        document.querySelectorAll('.filter').forEach(item => {
+            item.classList.remove('active');
+        });
+
+        button.classList.add('active');
+
+        activeCategory = button.dataset.category;
+
+        renderPlaces();
+
+    });
+
+});
+
+document.getElementById('search')
+    .addEventListener('input', renderPlaces);
+
+
+document.getElementById('closeInfo')
+    .addEventListener('click', () => {
+
+        document.getElementById('infoPanel')
+            .classList.remove('show');
+
+        activePlace = null;
+
+        renderPlaces();
+
+    });
+
+
+document.getElementById('resetMap')
+    .addEventListener('click', () => {
+
+        activePlace = null;
+
+        map.flyTo({
+            center: [20, 30],
+            zoom: 1.7,
+            speed: 0.8
+        });
+
+        document.getElementById('infoPanel')
+            .classList.remove('show');
+
+        renderPlaces();
+
+    });
+
+map.on('load', () => {
+
+    customizeMap();
+
+    createMarkers();
+
+    renderPlaces();
+
+    // Загружаем исследованные территории
+    loadResearchFog();
+
+    // Первоначально рисуем туман
+    drawFog();
+
+});
+
+map.on('error', event => {
+    console.error('Ошибка карты:', event.error);
+});
+
+</script>
+
+</body>
+</html>
